@@ -1,0 +1,8 @@
+﻿Workflow,Command or request,Expected response,Reset step
+Start,uvicorn app:app --reload,server starts; GET /health returns 200,n/a
+Borrow,"POST /loans {""book_id"":""B2"",""borrower_alias"":""finch"",""checkout_day"":3}",201 due_day 10,python seed.py
+Overdue boundary,GET /loans/overdue?current_day=10 then current_day=11,[] then finch listed,python seed.py
+Return,POST /loans/1/return,200 Returned,python seed.py
+Return again,POST /loans/1/return,409 already returned,python seed.py
+Tests,python -m pytest -q,23 passed,automatic: each test uses a fresh database
+Evidence,python scripts/capture_evidence.py,23/23 cases matched; rewrites docs/evidence-log.md and evidence-log.csv,automatic: uses a temporary database

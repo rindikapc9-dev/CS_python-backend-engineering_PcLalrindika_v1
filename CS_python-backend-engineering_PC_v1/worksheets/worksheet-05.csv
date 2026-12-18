@@ -1,0 +1,4 @@
+﻿Module or issue,Responsibility,Refactor,Regression evidence,Log event
+app.py: controlled_error handler,Turn expected refusals into a clean JSON body,Added for this checkpoint,tests for 404/409/422 still pass (see test_api.py),"controlled_error status=409 path=/loans (no alias, no book detail)"
+app.py: unexpected handler,Hide stack traces from clients,Added for this checkpoint,test_unexpected_error_returns_clean_500_without_trace,unexpected_error type=RuntimeError path=/books
+Module layout,Single small module app.py plus seed.py,NOT split into more modules: only ~130 lines. Next step if it grows: separate db/queries from routes,n/a,n/a

@@ -1,0 +1,11 @@
+﻿File or URL,Purpose,Open or run steps,Version,Access checked
+README.md,"Start here: setup, run, rules, endpoints",Open in browser or any text editor,v1,TODO: tick after opening the shared link in a private window
+"docs/domain-diagram.png (.svg, .md)",Domain diagram: stored vs derived,Open the image; .md also renders on GitHub,v1,TODO
+docs/route-plan.md,Route plan with every error case,Open in a text editor or on GitHub,v1,TODO
+"schema.sql, seed.py, data/books.csv","Schema, seed script, untouched seed data",python seed.py,v1,TODO
+app.py,The API (derived availability and overdue),"uvicorn app:app --reload, then open /docs",v1,TODO
+tests/test_api.py,23 automated tests,python -m pytest -q,v1,TODO
+scripts/capture_evidence.py,Generates the evidence log from a real server,python scripts/capture_evidence.py,v1,TODO
+"docs/evidence-log.md, evidence-log.csv",Request/response evidence incl. refusals,Open; regenerate with the script above,v1,TODO
+worksheets/worksheet-01..06.csv,Kit worksheets filled from real results,Open in Excel/Calc,v1,TODO
+SUBMISSION.md,My checklist and dashboard note (not for the reviewer),Open in a text editor,v1,TODO

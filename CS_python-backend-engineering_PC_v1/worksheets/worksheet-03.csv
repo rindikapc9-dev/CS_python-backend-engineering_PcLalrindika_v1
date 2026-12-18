@@ -1,0 +1,9 @@
+﻿API action,Initial stock,Request,Stored change,Result
+Borrow B2,B2 available 1,"POST /loans {B2, finch, checkout_day 3}","1 loan row, due_day 10",201; B2 available 0
+Borrow B2 again,B2 available 0,"POST /loans {B2, robin, 4}",none,409; stock not negative
+Borrow unknown book,n/a,"POST /loans {B99, finch, 4}",none,404
+Overdue on due day,finch due day 10,GET /loans/overdue?current_day=10,none,200 []
+Overdue day after,finch due day 10,GET /loans/overdue?current_day=11,none,"200 finch, days_overdue 1"
+Return loan 1,B2 available 0,POST /loans/1/return,returned = 1,200; B2 available 1
+Return loan 1 again,B2 available 1,POST /loans/1/return,none,409; B2 available stays 1 (not 2)
+Search,3 books,GET /books?q=PYTHON,none,200 only B1

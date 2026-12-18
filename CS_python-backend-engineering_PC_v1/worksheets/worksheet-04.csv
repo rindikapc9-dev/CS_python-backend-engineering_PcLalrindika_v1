@@ -1,0 +1,11 @@
+﻿Test ID,Given,When,Then,Actual evidence
+T01 test_rule1_second_copy_of_one_copy_book_refused,One-copy book already borrowed,Second borrower asks for it,"409, nothing written",pytest -v: PASSED (tests/test_api.py)
+T02 test_rule2_overdue_boundary_day10_no_day11_yes,"finch checkout 3, due 10",Overdue asked for day 10 then day 11,"day 10 empty, day 11 lists finch",pytest -v: PASSED (tests/test_api.py)
+T03 test_kit_example_day1_checkout_due_day8_overdue_day9,Checkout day 1,Overdue asked for day 8 then 9,due_day 8; overdue first on day 9,pytest -v: PASSED (tests/test_api.py)
+T04 test_rule3_double_return_refused_and_count_stays_right,Loan already returned,Return it again,409 and B2 available stays 1,pytest -v: PASSED (tests/test_api.py)
+T05 test_rule4_unknown_book_404_and_nothing_written,Fresh seed,Borrow B99,"404, no loan, stock unchanged",pytest -v: PASSED (tests/test_api.py)
+T06 test_return_unknown_loan_404,Fresh seed,Return loan 999,404,pytest -v: PASSED (tests/test_api.py)
+T07 test_bad_borrow_input_is_422_and_writes_nothing,Fresh seed,"Missing/blank alias, day 0, non-number day","422 readable message, nothing written",pytest -v: PASSED, all 5 parametrized inputs (tests/test_api.py)
+T08 test_same_alias_cannot_hold_two_copies_of_one_title,swan holds B1,swan borrows B1 again,409; borrowing B3 is fine,pytest -v: PASSED (tests/test_api.py)
+T09 test_data_survives_restart,One loan made,New database connection,loan still present,pytest -v: PASSED (tests/test_api.py)
+T10 test_unexpected_error_returns_clean_500_without_trace,Database forced to fail,GET /books,500 with no trace or secret text,pytest -v: PASSED (tests/test_api.py)

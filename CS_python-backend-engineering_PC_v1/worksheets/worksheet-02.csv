@@ -1,0 +1,3 @@
+﻿Record,Validation,Storage location,Restart check,Error handling
+Book (seeded from data/books.csv),"title unique, total_copies > 0 (CHECK constraint)","SQLite file library.db, table books",evidence-log case 23: data present after server restart,seed.py recreates tables and reloads the untouched CSV (deterministic reset)
+Loan,"book must exist (404 before any insert, foreign key on); alias 1-40 chars not blank; checkout_day >= 1","SQLite file library.db, table loans",evidence-log case 23: Python Basics available 1 after restart (swan's loan kept),"422 for bad input, 404 unknown book, 409 conflicts; all inside one transaction so a refusal writes nothing"

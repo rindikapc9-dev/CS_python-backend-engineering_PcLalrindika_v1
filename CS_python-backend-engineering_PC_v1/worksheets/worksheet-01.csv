@@ -1,0 +1,12 @@
+﻿Entity or route,Required fields,Invariant,Failure,Response
+Entity: Book,"id (B1-B3), title, total_copies",total_copies is original stock and is never changed by a loan,n/a,n/a
+Entity: Loan,"id, book_id, borrower_alias, checkout_day, due_day, returned",due_day = checkout_day + 7; available and overdue are NOT stored,n/a,n/a
+GET /health,none,server answers,none,200 status ok
+GET /books?q=,optional q,search is case-insensitive; available = total_copies - active loans,none,200 list (empty if no match)
+POST /loans,"book_id, borrower_alias, checkout_day (>=1)",a refused request writes nothing,unknown book,404 Book B99 does not exist
+POST /loans,same,stock never negative,no copies (e.g. B2 twice),409 No copies of 'Design Notes' are available
+POST /loans,same,one alias holds a title once,"same alias, same title",409 already has a copy
+POST /loans,same,input checked before any write,"missing/blank alias, day below 1",422 readable message
+POST /loans/{id}/return,loan id,a loan can be returned once; stock cannot be inflated,unknown loan,404 Loan 999 does not exist
+POST /loans/{id}/return,loan id,same,duplicate return,409 Loan 1 was already returned
+GET /loans/overdue?current_day=,current_day (>=1),overdue = current_day > due_day and not returned,missing or below 1,422 readable message
